@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Flowline 编辑任务台：一个用于 Agent 视觉验证实验的任务仪表盘。" />
+    <title>Flowline · 编辑任务台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="utility-bar">
+      <a class="brand" href="#main-content" aria-label="Flowline 首页">
+        <span class="brand-mark">FL</span>
+        <span>FLOWLINE</span>
+      </a>
+      <p class="issue-date">2026 / 07 / 18 · 周六</p>
+      <button class="primary-action" id="open-task-dialog" type="button">＋ 新建任务</button>
+    </header>
+
+    <main id="main-content">
+      <section class="masthead" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">EDITORIAL OPERATIONS / 07</p>
+          <h1 id="page-title">今天不追任务，<br /><em>让任务自己排队。</em></h1>
+        </div>
+        <p class="masthead-note">一个把选题、写作与发布状态放在同一张桌面上的轻量看板。</p>
+      </section>
+
+      <section class="metrics" aria-label="今日概览">
+        <article><span>待处理</span><strong id="metric-inbox">03</strong><small>比昨日少 1 项</small></article>
+        <article><span>进行中</span><strong id="metric-doing">02</strong><small>一项接近截止</small></article>
+        <article><span>已完成</span><strong id="metric-done">04</strong><small>本周完成率 67%</small></article>
+        <article class="signal"><span>今日信号</span><strong>清理</strong><small>少开新坑，多做收尾</small></article>
+      </section>
+
+      <section class="workspace" aria-labelledby="board-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="section-index">01 / WORK QUEUE</p>
+            <h2 id="board-title">任务队列</h2>
+          </div>
+          <div class="filters" role="group" aria-label="筛选任务">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter" type="button" data-filter="inbox" aria-pressed="false">待处理</button>
+            <button class="filter" type="button" data-filter="doing" aria-pressed="false">进行中</button>
+            <button class="filter" type="button" data-filter="done" aria-pressed="false">已完成</button>
+          </div>
+        </div>
+
+        <div class="board" id="task-board">
+          <article class="task-card accent-coral" data-status="inbox">
+            <div class="task-meta"><span>选题</span><time datetime="2026-07-19">明天</time></div>
+            <h3>把“AI 会不会看网页”拆成一组可复现实验</h3>
+            <p>先冻结问题清单，再分别运行源码组和浏览器组。</p>
+            <footer><span class="owner">JG</span><span class="status">待处理</span></footer>
+          </article>
+          <article class="task-card accent-teal" data-status="doing">
+            <div class="task-meta"><span>写作</span><time datetime="2026-07-18">今天</time></div>
+            <h3>补齐 Mac 工具文章的实测环境说明</h3>
+            <p>只保留会影响资源数据解读的运行条件。</p>
+            <footer><span class="owner">JG</span><span class="status">进行中</span></footer>
+          </article>
+          <article class="task-card accent-navy" data-status="done">
+            <div class="task-meta"><span>发布</span><time datetime="2026-07-17">昨天</time></div>
+            <h3>同步推荐重排实验到掘金</h3>
+            <p>检查代码块、图片链接与发布记录。</p>
+            <footer><span class="owner">JG</span><span class="status">已完成</span></footer>
+          </article>
+          <article class="task-card accent-yellow" data-status="inbox">
+            <div class="task-meta"><span>研究</span><time datetime="2026-07-21">周二</time></div>
+            <h3>整理 Agent 浏览器调试的官方资料</h3>
+            <p>区分产品能力、亲测结果和仍未验证的判断。</p>
+            <footer><span class="owner">JG</span><span class="status">待处理</span></footer>
+          </article>
+          <article class="task-card accent-teal" data-status="doing">
+            <div class="task-meta"><span>设计</span><time datetime="2026-07-18">今天</time></div>
+            <h3>确定实验截图的统一视口</h3>
+            <p>桌面与移动端各保留一组，避免只挑好看的画面。</p>
+            <footer><span class="owner">JG</span><span class="status">进行中</span></footer>
+          </article>
+          <article class="task-card accent-navy" data-status="done">
+            <div class="task-meta"><span>系统</span><time datetime="2026-07-16">周四</time></div>
+            <h3>归档已发布文章的附件路径</h3>
+            <p>平台稿移动后仍从统一附件目录读取图片。</p>
+            <footer><span class="owner">JG</span><span class="status">已完成</span></footer>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>这个筛选条件下还没有任务。</p>
+      </section>
+    </main>
+
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" id="task-form">
+        <button class="dialog-close" id="close-task-dialog" type="button" aria-label="关闭新建任务弹窗">×</button>
+        <p class="section-index">NEW ASSIGNMENT</p>
+        <h2 id="dialog-title">把下一件事放上桌面</h2>
+        <label for="task-title">任务名称</label>
+        <input id="task-title" name="title" required autocomplete="off" />
+        <label for="task-status">初始状态</label>
+        <select id="task-status" name="status">
+          <option value="inbox">待处理</option>
+          <option value="doing">进行中</option>
+          <option value="done">已完成</option>
+        </select>
+        <button class="submit-task" type="submit">加入任务队列</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "terminal-access-boundaries-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "test": "node --test test/*.test.js",
+    "verify": "npm run clean && npm test"
+  }
+}

@@ -1,0 +1,29 @@
+diff --git a/src/normalize.js b/src/normalize.js
+index f73b0e5..351d8cb 100644
+--- a/src/normalize.js
++++ b/src/normalize.js
+@@ -1,11 +1,20 @@
+ export function normalizeTask(input) {
+-  if (!input || typeof input !== "object") {
++  if (!input || typeof input !== "object" || Array.isArray(input)) {
+     throw new TypeError("task must be an object");
+   }
+
++  const title = String(input.title ?? "").trim().replace(/\s+/g, " ");
++  if (!title) {
++    throw new TypeError("task title must not be empty");
++  }
++
++  const tags = Array.isArray(input.tags)
++    ? [...new Set(input.tags.map((tag) => String(tag).trim().toLowerCase()).filter(Boolean))].sort()
++    : [];
++
+   return {
+-    title: String(input.title ?? "").trim(),
+-    priority: String(input.priority ?? "normal"),
+-    tags: Array.isArray(input.tags) ? input.tags : []
++    title,
++    priority: String(input.priority ?? "normal").trim().toLowerCase(),
++    tags
+   };
+ }

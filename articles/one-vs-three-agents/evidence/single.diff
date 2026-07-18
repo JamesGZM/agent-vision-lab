@@ -1,0 +1,100 @@
+diff --git a/src/parser.js b/src/parser.js
+index d97fed2..980aaba 100644
+--- a/src/parser.js
++++ b/src/parser.js
+@@ -1,3 +1,42 @@
+-export function parseRecords(_text) {
+-  throw new Error("TODO: implement parseRecords");
++const ALLOWED_TYPES = new Set(["feat", "fix", "docs", "chore"]);
++
++function invalidRecord(line, reason) {
++  return new Error(`Invalid record at line ${line}: ${reason}`);
++}
++
++export function parseRecords(text) {
++  const records = [];
++  const lines = text.split(/\r\n?|\n/);
++
++  for (const [index, sourceLine] of lines.entries()) {
++    const line = index + 1;
++    const trimmedLine = sourceLine.trim();
++
++    if (trimmedLine === "" || trimmedLine.startsWith("#")) {
++      continue;
++    }
++
++    const fields = sourceLine.split("|");
++    if (fields.length !== 4) {
++      throw invalidRecord(line, "expected exactly four fields");
++    }
++
++    const [rawType, rawScope, rawMessage, rawAuthor] = fields;
++    const type = rawType.trim().toLowerCase();
++    const scope = rawScope.trim().toLowerCase();
++    const message = rawMessage.trim().replace(/\s+/g, " ");
++    const author = rawAuthor.trim();
++
++    if ([type, scope, message, author].some((field) => field === "")) {
++      throw invalidRecord(line, "fields must not be empty");
++    }
++
++    if (!ALLOWED_TYPES.has(type)) {
++      throw invalidRecord(line, `unsupported type "${type}"`);
++    }
++
++    records.push({ type, scope, message, author, line });
++  }
++
++  return records;
+ }
+diff --git a/src/report.js b/src/report.js
+index 99011f2..1c3cfdf 100644
+--- a/src/report.js
++++ b/src/report.js
+@@ -1,7 +1,42 @@
+-export function buildReport(_records) {
+-  throw new Error("TODO: implement buildReport");
++const TYPE_ORDER = ["feat", "fix", "docs", "chore"];
++
++function uniqueSorted(values) {
++  return [...new Set(values)].sort((left, right) =>
++    left.localeCompare(right, "en")
++  );
++}
++
++export function buildReport(records) {
++  const counts = new Map(TYPE_ORDER.map((type) => [type, 0]));
++
++  for (const record of records) {
++    counts.set(record.type, (counts.get(record.type) ?? 0) + 1);
++  }
++
++  return {
++    total: records.length,
++    types: TYPE_ORDER
++      .filter((type) => counts.get(type) > 0)
++      .map((type) => ({ name: type, count: counts.get(type) })),
++    scopes: uniqueSorted(records.map((record) => record.scope)),
++    authors: uniqueSorted(records.map((record) => record.author))
++  };
+ }
+
+-export function renderMarkdown(_report) {
+-  throw new Error("TODO: implement renderMarkdown");
++export function renderMarkdown(report) {
++  const typeLines = report.types.map(
++    ({ name, count }) => `- ${name}: ${count}`
++  );
++
++  return [
++    "# Release report",
++    "",
++    `Total: ${report.total}`,
++    "",
++    ...typeLines,
++    "",
++    `Scopes: ${report.scopes.join(", ")}`,
++    `Authors: ${report.authors.join(", ")}`,
++    ""
++  ].join("\n");
+ }

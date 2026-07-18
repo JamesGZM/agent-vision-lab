@@ -22,11 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site/ai-can-see-webpage
+          cp pages/index.html _site/index.html
+          cp articles/ai-can-see-webpage/index.html _site/ai-can-see-webpage/index.html
+          cp articles/ai-can-see-webpage/lab.css _site/ai-can-see-webpage/lab.css
+          cp articles/ai-can-see-webpage/lab.js _site/ai-can-see-webpage/lab.js
+          cp -R articles/ai-can-see-webpage/baseline _site/ai-can-see-webpage/baseline
+          cp -R articles/ai-can-see-webpage/variants _site/ai-can-see-webpage/variants
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

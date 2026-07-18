@@ -1,0 +1,74 @@
+{
+  "experiment": "one-vs-three-agents",
+  "run_date": "2026-07-18",
+  "model": "gpt-5.6-sol",
+  "reasoning": "medium",
+  "cli_version": "codex-cli 0.144.5",
+  "time_limit_seconds": 900,
+  "conditions": [
+    {
+      "name": "single",
+      "baseline_commit": "2f74efcc1b73e9b2a045778dc25bcf919f7582af",
+      "multi_agent_enabled": false,
+      "required_total_agents": 1,
+      "public_tests_passed": true,
+      "hidden_tests_passed": true,
+      "protocol_signal_count": 0,
+      "protocol_verification": "multi-agent disabled",
+      "spawn_retry_error": false,
+      "test_output": "\n> one-vs-three-agents-fixture@1.0.0 test\n> node --test test/*.test.js\n\n✔ 解析记录并保留源行号 (0.58ms)\n✔ 汇总结果采用稳定顺序 (5.439583ms)\n✔ 渲染确定性 Markdown (0.093125ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.683125\n",
+      "hidden_output": "hidden checks passed\n",
+      "duration_ms": 92974,
+      "metrics": {
+        "event_count": 19,
+        "tool_calls": 4,
+        "agent_messages": 6,
+        "collaboration_tool_calls": 0,
+        "collaboration_waits": 0,
+        "subagent_mentions": 0,
+        "input_tokens": 95119,
+        "cached_input_tokens": 73216,
+        "output_tokens": 3186
+      },
+      "git": {
+        "numstat": "41\t2\tsrc/parser.js\n39\t4\tsrc/report.js",
+        "status": "M src/parser.js\n M src/report.js"
+      }
+    },
+    {
+      "name": "three",
+      "baseline_commit": "2f74efcc1b73e9b2a045778dc25bcf919f7582af",
+      "multi_agent_enabled": true,
+      "required_total_agents": 3,
+      "public_tests_passed": true,
+      "hidden_tests_passed": true,
+      "protocol_signal_count": 8,
+      "protocol_verification": "partial: parent JSONL records coordinator wait and isolated worker edits, but does not expose two child thread IDs",
+      "spawn_retry_error": true,
+      "test_output": "\n> one-vs-three-agents-fixture@1.0.0 test\n> node --test test/*.test.js\n\n✔ 解析记录并保留源行号 (0.581583ms)\n✔ 汇总结果采用稳定顺序 (5.185042ms)\n✔ 渲染确定性 Markdown (0.09ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.517667\n",
+      "hidden_output": "hidden checks passed\n",
+      "duration_ms": 115992,
+      "metrics": {
+        "event_count": 21,
+        "tool_calls": 6,
+        "agent_messages": 4,
+        "collaboration_tool_calls": 2,
+        "collaboration_waits": 2,
+        "subagent_mentions": 8,
+        "input_tokens": 191358,
+        "cached_input_tokens": 168960,
+        "output_tokens": 2580
+      },
+      "git": {
+        "numstat": "35\t2\tsrc/parser.js\n35\t4\tsrc/report.js",
+        "status": "M src/parser.js\n M src/report.js"
+      }
+    }
+  ],
+  "boundary": [
+    "每个条件只运行一次",
+    "任务规模较小且包含共享接口",
+    "多 Agent 组采用一个协调者和两个直接执行者",
+    "结果不能外推到其他模型、任务规模或协作拓扑"
+  ]
+}

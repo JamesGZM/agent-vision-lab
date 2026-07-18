@@ -1,5 +1,5 @@
 {
-  "name": "agent-vision-lab",
+  "name": "agent-lab-ai-can-see-webpage",
   "version": "1.0.0",
   "private": true,
   "description": "同一 AI 编程 Agent 在只读源码与可观察浏览器两种条件下的网页修复实验",

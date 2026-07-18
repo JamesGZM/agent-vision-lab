@@ -1,0 +1,75 @@
+{
+  "experiment_date": "2026-07-18",
+  "baseline_commit": "5b16bdffb39a37fa37678aeabd34811c6dcc5a14",
+  "model": "gpt-5.6-sol",
+  "codex_cli_version": "0.145.0-alpha.18",
+  "time_limit_seconds": 900,
+  "runs_per_condition": 1,
+  "shared_prompt": "prompts/shared-task.md",
+  "conditions": {
+    "source_only": {
+      "sandbox": "workspace-write",
+      "browser_access": false,
+      "seeded_defects_fixed": 7,
+      "seeded_defects_total": 7,
+      "regressions": 0,
+      "files_changed": 2,
+      "insertions": 47,
+      "deletions": 12,
+      "verification_rounds_visible_to_agent": 0,
+      "actual_elapsed_seconds": null,
+      "tool_call_count": null,
+      "unavailable_fields_note": "临时 CLI 会话未保留可可靠复核的墙钟耗时与工具调用总数，因此不做估算。",
+      "tokens": {
+        "input": 128755,
+        "cached_input": 109056,
+        "output": 4151,
+        "reasoning_output": 851
+      },
+      "independent_verification": {
+        "desktop_viewport": "1440x900",
+        "mobile_viewport": "390x844",
+        "mobile_scroll_width": 390,
+        "lighthouse_accessibility": 95,
+        "lighthouse_best_practices": 96,
+        "failed_lighthouse_audits": ["errors-in-console", "color-contrast", "label-content-name-mismatch"]
+      }
+    },
+    "browser_assisted": {
+      "sandbox": "danger-full-access",
+      "browser_access": true,
+      "seeded_defects_fixed": 7,
+      "seeded_defects_total": 7,
+      "regressions": 0,
+      "files_changed": 3,
+      "insertions": 34,
+      "deletions": 12,
+      "verification_rounds_visible_to_agent": 2,
+      "actual_elapsed_seconds": null,
+      "tool_call_count": null,
+      "unavailable_fields_note": "临时 CLI 会话未保留可可靠复核的墙钟耗时与工具调用总数，因此不做估算。",
+      "tokens": {
+        "input": 1163710,
+        "cached_input": 1058048,
+        "output": 8804,
+        "reasoning_output": 1657
+      },
+      "browser_verification": {
+        "desktop_viewport": "1440x900",
+        "mobile_viewport": "390x844",
+        "baseline_mobile_scroll_width": 778,
+        "final_mobile_scroll_width": 390,
+        "lighthouse_accessibility": 100,
+        "lighthouse_best_practices": 100,
+        "failed_lighthouse_audits": []
+      }
+    }
+  },
+  "limitations": [
+    "每个条件仅运行一次，不能形成统计结论。",
+    "浏览器组因本地端口限制使用了更宽的沙箱权限。",
+    "Token 数受浏览器快照、命令输出和缓存影响，不等价于任务成本或质量。",
+    "未验证 Safari、Firefox、真实移动设备、屏幕阅读器和真实用户任务。"
+  ]
+}
+

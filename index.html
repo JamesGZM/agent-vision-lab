@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="同一 Codex CLI 在源码模式与浏览器模式下修复网页的 A/B 实验。" />
+    <title>Agent Vision Lab · AI 真的看见网页了吗？</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2310203b%22/><circle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23ff6f61%22 stroke-width=%223%22/><circle cx=%2216%22 cy=%2216%22 r=%222%22 fill=%22%23ff6f61%22/></svg>" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="logo" href="#top" aria-label="Agent Vision Lab 首页"><span>AVL</span> AGENT VISION LAB</a>
+      <a class="repo-link" href="https://github.com/JamesGZM/agent-vision-lab">GitHub ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="kicker">CODEX CLI · SINGLE-RUN A/B EXPERIMENT · 2026</p>
+        <h1>AI 会写网页了，<br /><em>但它看见了吗？</em></h1>
+        <div class="hero-note">
+          <span class="issue">实验 01</span>
+          <p>同一个模型、同一份代码、同一个任务。唯一关键差别：一组只能读源码，另一组能打开浏览器。</p>
+        </div>
+      </section>
+
+      <section class="result-strip" aria-label="实验结果摘要">
+        <article><span>源码组</span><strong>7/7</strong><small>冻结缺陷修复</small></article>
+        <article><span>浏览器组</span><strong>7/7</strong><small>冻结缺陷修复</small></article>
+        <article class="highlight"><span>Lighthouse</span><strong>95 → 100</strong><small>浏览器反馈带来的第二轮收尾</small></article>
+      </section>
+
+      <section class="viewer" aria-labelledby="viewer-title">
+        <div class="section-heading">
+          <div><p class="index">01 / LIVE COMPARISON</p><h2 id="viewer-title">别听它说，直接看。</h2></div>
+          <p>切换的是三个真实、可操作的网页版本，不是重绘的效果图。</p>
+        </div>
+
+        <div class="switcher" role="group" aria-label="选择网页版本">
+          <button type="button" data-src="baseline/" data-label="受控缺陷基线">基线</button>
+          <button type="button" data-src="variants/source-only/" data-label="只读源码组结果">源码模式</button>
+          <button class="is-active" type="button" data-src="variants/browser-assisted/" data-label="浏览器辅助组结果" aria-pressed="true">浏览器模式</button>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-chrome"><span></span><span></span><span></span><p id="frame-label">浏览器辅助组结果</p><a id="open-version" href="variants/browser-assisted/">新窗口打开 ↗</a></div>
+          <iframe id="version-frame" title="浏览器辅助组结果" src="variants/browser-assisted/"></iframe>
+        </div>
+      </section>
+
+      <section class="findings" aria-labelledby="findings-title">
+        <div><p class="index">02 / WHAT CHANGED</p><h2 id="findings-title">修好，和证明修好，<br />不是一回事。</h2></div>
+        <ol>
+          <li><span>01</span><div><h3>源码足以推理出显性缺陷</h3><p>源码组独立修完了 7 个预埋问题。这次实验没有出现“看不见就完全不会修”。</p></div></li>
+          <li><span>02</span><div><h3>浏览器把声明变成证据</h3><p>390px 页面从 778px 的实际滚动宽度回到 390px；弹窗、Escape、Tab、焦点返回和 Toast 都经过了真实操作。</p></div></li>
+          <li><span>03</span><div><h3>反馈循环暴露第二层问题</h3><p>Lighthouse 继续指出按钮对比度、可访问名称和控制台错误，浏览器组再迭代到 100/100；源码组停在 95/96。</p></div></li>
+        </ol>
+      </section>
+
+      <section class="boundary">
+        <p class="index">03 / BOUNDARY</p>
+        <blockquote>“能看见”减少的是对运行结果的猜测，<br />不是突然获得了人类审美。</blockquote>
+        <p>这是一个任务、一个模型、每组一次运行。它是可复现案例，不是统计基准。</p>
+        <div class="evidence-links">
+          <a href="experiment/scorecard.md">评分表 ↗</a>
+          <a href="experiment/results.json">结构化结果 ↗</a>
+          <a href="experiment/prompts/shared-task.md">完整提示词 ↗</a>
+        </div>
+      </section>
+    </main>
+    <script src="lab.js"></script>
+  </body>
+</html>
+
